@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Card do Batizado</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    background: #f6f1e7;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  .card {
+    background: white;
+    max-width: 380px;
+    padding: 32px 28px;
+    text-align: center;
+    border-radius: 20px;
+    border-top: 8px solid #1a7a4a;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    transition: background 0.35s, color 0.35s, transform 0.35s;
+  }
+
+  /* Este estado fica "dormindo" até o JavaScript acordar ele */
+  .card.celebrando {
+    background: #173d2a;
+    color: #fdf6e3;
+    border-top-color: #f2c94c;
+    transform: rotate(-1deg) scale(1.02);
+  }
+
+  button {
+    background: #1a7a4a;
+    color: white;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .card.celebrando button {
+    background: #f2c94c;
+    color: #173d2a;
+  }
+
+  .galeria {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.galeria.aberta {
+  display: grid;
+}
+
+.galeria img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.galeria img {
+  cursor: pointer;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  place-items: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+.lightbox.aberta {
+  display: grid;
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 16px;
+}
+</style>
+
+</head>
+<body>
+  <main class="card" id="card">
+    <div>🥋</div>
+    <h1>Batizado de capoeira</h1>
+    <p>Sábado, 12 de dezembro de 2026</p>
+    <p>Evento lindo, cheio de gente para nos prestigiar.</p>
+    <button id="botao">Celebrar 🎉</button>
+
+<button id="botao-fotos">Ver fotos 📸</button>
+
+<section class="galeria" id="galeria">
+  <img src="imagens/foto1.jpeg" alt="Foto do batizado de capoeira">
+  <img src="imagens/foto2.jpeg" alt="Foto do batizado de capoeira">
+  <img src="imagens/foto3.jpeg" alt="Foto do batizado de capoeira">
+  <img src="imagens/foto4.jpeg" alt="Foto do batizado de capoeira">
+</section>
+
+  </main>
+
+   <div class="lightbox" id="lightbox">
+  <img id="foto-ampliada" alt="Foto ampliada do batizado">
+</div>
+
+<script>
+
+   
+
+  const card = document.getElementById('card');
+  const botao = document.getElementById('botao');
+
+  botao.addEventListener('click', () => {
+    card.classList.toggle('celebrando');
+  });
+
+const galeria = document.getElementById('galeria');
+const botaoFotos = document.getElementById('botao-fotos');
+
+botaoFotos.addEventListener('click', () => {
+  galeria.classList.toggle('aberta');
+});
+
+
+const lightbox = document.getElementById('lightbox');
+const fotoAmpliada = document.getElementById('foto-ampliada');
+const fotos = document.querySelectorAll('.galeria img');
+
+fotos.forEach((foto) => {
+  foto.addEventListener('click', () => {
+    fotoAmpliada.src = foto.src;
+    lightbox.classList.add('aberta');
+  });
+});
+
+lightbox.addEventListener('click', () => {
+  lightbox.classList.remove('aberta');
+});
+
+</script>
+
+</body>
+</html>
